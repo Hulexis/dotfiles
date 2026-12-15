@@ -30,13 +30,24 @@ elseif hostname == "mustafar" then
 	hl.monitor({ output = "HDMI-A-1", mode = "2560x1440", position = "0x180", scale = 1, transform = 1 })
 	hl.monitor({ output = "DP-2", mode = "3440x1440@175", position = "1440x720", scale = 1 })
 	hl.monitor({ output = "DP-1", mode = "3840x2160@240", position = "4880x0", scale = 1 })
--- elseif hostname == "odin" then
--- 	hl.monitor({ output = "DP-1", mode = "3840x2160@240", position = "0x0", scale = 1 })
--- 	hl.monitor({ output = "DP-2", mode = "3440x1440@175", position = "3840x720", scale = 1 })
--- 	hl.monitor({ output = "HDMI-A-1", mode = "2560x1440", position = "7280x180", scale = 1, transform = 1 })
 elseif hostname == "odin" then
-	hl.monitor({ output = "HDMI-A-1", mode = "2560x1440", position = "0x0", scale = 1 })
-	hl.monitor({ output = "DP-1", mode = "3440x1440@175", position = "2560x0", scale = 1 })
+	local odin_profile = "home"
+	local pf = io.open(home .. "/.config/hypr/odin-profile", "r")
+	if pf then
+		odin_profile = pf:read("*l"):gsub("%s+", "")
+		pf:close()
+	end
+
+	if odin_profile == "lan" then
+		-- Dell (2560x1440) left, MSI (3440x1440) right
+		hl.monitor({ output = "HDMI-A-1", mode = "2560x1440", position = "0x0", scale = 1 })
+		hl.monitor({ output = "DP-1", mode = "3440x1440@175", position = "2560x0", scale = 1 })
+	else
+		-- home: ASUS (3840x2160) left, MSI (3440x1440) center, Dell (2560x1440) right (vertical)
+		hl.monitor({ output = "DP-2", mode = "3840x2160@240", position = "0x0", scale = 1.25 })
+		hl.monitor({ output = "DP-1", mode = "3440x1440@175", position = "3072x144", scale = 1 })
+		hl.monitor({ output = "HDMI-A-1", mode = "2560x1440", position = "6512x144", scale = 1 })
+	end
 elseif hostname == "dathomir" then
 	hl.monitor({ output = "DP-2", mode = "2560x1440", position = "0x0", scale = 1 })
 	hl.monitor({ output = "DP-3", mode = "3440x1440", position = "2560x0", scale = 1 })
@@ -203,7 +214,7 @@ hl.config({
 			enabled = true,
 			range = 30,
 			scale = 2,
-			render_power = 5,
+			render_power = 4,
 			color = colors.crust,
 			color_inactive = colors.surface0,
 		},

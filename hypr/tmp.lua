@@ -126,7 +126,7 @@ hl.config({
 			enabled = true,
 			range = 30,
 			scale = 2,
-			render_power = 5,
+			render_power = 4,
 			color = colors.crust,
 			color_inactive = colors.surface0,
 		},
@@ -301,10 +301,7 @@ hl.bind(main_mod .. " + minus", hl.dsp.window.resize({ x = -50, y = -50, relativ
 for i = 0, 9 do
 	local ws = i == 0 and 10 or i
 	local key = tostring(i)
-	hl.bind(
-		main_mod .. " + " .. key,
-		hl.dsp.exec_cmd(home .. "/.dotfiles/config/hypr/scripts/qtile_like_swap.sh " .. ws)
-	)
+	hl.bind(main_mod .. " + " .. key, hl.dsp.exec_cmd(home .. "/.dotfiles/config/hypr/scripts/qtile_like_swap.sh " .. ws))
 	hl.bind(main_mod .. " + SHIFT + " .. key, hl.dsp.window.move({ workspace = ws }))
 end
 
